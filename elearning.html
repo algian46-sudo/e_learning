@@ -6,173 +6,244 @@
     <title>Materi Pembelajaran | SMP NEGERI 8 CIKARANG UTARA</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
     
     <style>
         :root {
-            --primary: #004aad;
-            --accent: #00bcd4;
-            --secondary: #ff9800;
-            --bg-light: #f0f7ff;
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Poppins', sans-serif;
-            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --teal-dark: #17396b;
+            --teal: #1c5aa6;
+            --gold: #e2a523;
+            --mist: #f2f1ef;
+            --white: #ffffff;
+            --ink: #2b3434;
+            --muted: #5b6667;
+            --primary: #17396b;
+            --accent: #1c5aa6;
+            --secondary: #e2a523;
+            --bg-light: #f3f7fc;
+            --font-heading: 'Philosopher', Georgia, serif;
+            --font-body: 'Alegreya Sans', system-ui, sans-serif;
+            --shadow-soft: 0 4px 16px rgba(23, 57, 107, 0.06);
         }
 
         body {
             font-family: var(--font-body);
-            background-color: #ffffff;
-            color: #333;
+            background-color: var(--bg-light);
+            color: var(--ink);
+            font-size: 1.06rem;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--teal-dark);
         }
 
         /* --- Navbar Styles --- */
-        .navbar { 
-            background: rgba(255, 255, 255, 0.98); 
-            backdrop-filter: blur(10px); 
-            border-bottom: 1px solid #eee;
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 14px rgba(23, 57, 107, 0.08);
+            border-bottom: 2px solid rgba(23, 57, 107, 0.08);
         }
-        
+
         .btn-beranda {
-            background-color: var(--primary);
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s;
+            background-color: var(--teal-dark);
+            color: var(--white) !important;
+            padding: 8px 18px;
+            border-radius: 2px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            transition: all 0.2s ease;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
         }
 
         .btn-beranda:hover {
-            background-color: var(--accent);
+            background-color: var(--teal);
+            color: var(--white) !important;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
-            color: white !important;
         }
 
-        /* --- Header Section --- */
+        /* --- Header Section (Foto Latar Tetap Sesuai Aslinya) --- */
         .page-header {
-            background: linear-gradient(rgba(0, 74, 173, 0.85), rgba(0, 188, 212, 0.85)), url('https://i.imgur.com/c1n4bWr.png') no-repeat center center/cover;
-            padding: 100px 0 80px;
-            color: white;
+            position: relative;
+            background: linear-gradient(to top, rgba(12, 30, 58, 0.88) 0%, rgba(23, 57, 107, 0.72) 65%, rgba(12, 30, 58, 0.65) 100%), url('https://i.imgur.com/c1n4bWr.png') no-repeat center center/cover;
+            padding: 96px 0 112px;
+            color: var(--white);
             text-align: center;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 0% 100%);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #e3ebf6;
+            max-width: 42rem;
+            margin: 0 auto;
         }
 
         /* --- Subject Cards --- */
         .subject-grid {
-            margin-top: -50px;
-            padding-bottom: 80px;
+            margin-top: -54px;
+            padding-bottom: 72px;
+            position: relative;
+            z-index: 2;
         }
+
         .subject-card {
-            border: none;
-            border-radius: 20px;
-            background: white;
+            border: 1px solid rgba(23, 57, 107, 0.1);
+            border-top: 3px solid var(--teal);
+            border-radius: 2px;
+            background: var(--white);
             box-shadow: var(--shadow-soft);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-top-color 0.22s ease;
             cursor: pointer;
             height: 100%;
-            border-bottom: 4px solid transparent;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 30px 20px;
+            padding: 28px 18px;
         }
+
         .subject-card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 20px 40px rgba(0, 74, 173, 0.15);
-            border-bottom: 4px solid var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(23, 57, 107, 0.12);
+            border-top-color: var(--gold);
         }
+
         .icon-box {
-            width: 80px;
-            height: 80px;
-            background: var(--bg-light);
-            color: var(--primary);
+            width: 72px;
+            height: 72px;
+            background: var(--mist);
+            color: var(--teal-dark);
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            margin-bottom: 15px;
-            font-size: 2rem;
-            transition: 0.4s;
+            margin-bottom: 14px;
+            font-size: 1.8rem;
+            border: 2px solid rgba(23, 57, 107, 0.12);
+            transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
         }
+
         .subject-card:hover .icon-box {
-            background: var(--primary);
-            color: white;
-            transform: rotate(10deg);
+            background: var(--teal-dark);
+            color: var(--gold);
+            transform: scale(1.06);
+        }
+
+        .subject-label-sub {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--teal);
+            margin-top: 6px;
         }
 
         /* --- Modal Styling --- */
-        .modal-content { border-radius: 25px; border: none; overflow: hidden; }
-        .modal-header { background: var(--primary); color: white; }
+        .modal-content {
+            border-radius: 2px;
+            border: 0;
+            border-top: 4px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--teal-dark);
+            color: var(--white);
+        }
+
+        .modal-title {
+            color: var(--white);
+        }
+
         .class-option {
             display: flex;
             align-items: center;
-            padding: 15px 25px;
-            margin-bottom: 12px;
-            border-radius: 15px;
-            border: 1px solid #eee;
+            padding: 14px 20px;
+            margin-bottom: 10px;
+            border-radius: 2px;
+            border: 1px solid rgba(23, 57, 107, 0.14);
+            background: var(--white);
             text-decoration: none;
-            color: #444;
-            transition: 0.3s;
+            color: var(--ink);
+            transition: all 0.2s ease;
         }
+
+        .class-option:last-child {
+            margin-bottom: 0;
+        }
+
         .class-option:hover {
             background: var(--bg-light);
-            border-color: var(--accent);
-            color: var(--primary);
-            padding-left: 35px;
+            border-color: var(--teal);
+            color: var(--teal-dark);
+            transform: translateX(4px);
         }
-        .class-option i { font-size: 1.2rem; color: var(--secondary); margin-right: 15px; }
 
-        .footer { background-color: #333; color: white; padding: 30px 0; text-align: center; }
+        .class-option i:first-child {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-right: 14px;
+        }
+
+        .footer {
+            background-color: #dcdcda;
+            color: var(--ink);
+            padding: 28px 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
     </style>
 </head>
 <body>
 
-    <nav class="navbar sticky-top shadow-sm py-3">
-        <div class="container d-flex justify-content-between align-items-center">
+    <nav class="navbar sticky-top py-3">
+        <div class="container d-flex justify-content-between align-items-center gap-2">
             <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo" height="45" class="me-2 rounded-circle border shadow-sm">
+                <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo" height="44" class="me-2 rounded-circle">
                 <div class="lh-1">
-                    <div class="fw-bold text-primary" style="font-size: 1.1rem; letter-spacing: -0.5px;">SMP NEGERI 8</div>
-                    <small class="text-secondary fw-semibold" style="font-size: 0.8rem;">CIKARANG UTARA</small>
+                    <div class="fw-bold" style="font-family: var(--font-heading); color: var(--teal-dark); font-size: 1.08rem;">SMP NEGERI 8</div>
+                    <small class="fw-bold" style="color: var(--muted); font-size: 0.8rem;">CIKARANG UTARA</small>
                 </div>
             </a>
             
             <a href="https://algian46-sudo.github.io/nedacitra/Halamanguru.html" class="btn-beranda">
-                <i class="fas fa-home me-2"></i> Beranda
+                <i class="fas fa-home me-2" aria-hidden="true"></i> Beranda
             </a>
         </div>
     </nav>
 
     <header class="page-header">
         <div class="container">
-            <h1 class="display-3 fw-bold mb-3" style="font-family: var(--font-heading);">Ruang Belajar Digital</h1>
-            <p class="lead opacity-75">Akses materi pembelajaran terintegrasi untuk mencetak generasi unggul.</p>
+            <h1 class="display-4 fw-bold mb-2">Ruang Belajar Digital</h1>
+            <p class="lead">Akses materi pembelajaran terintegrasi untuk mencetak generasi unggul.</p>
         </div>
     </header>
 
     <div class="container subject-grid">
-        <div class="row g-4" id="subject-container">
-            </div>
+        <div class="row g-4" id="subject-container"></div>
     </div>
 
     <div class="modal fade" id="materiModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold"><i class="fas fa-book-reader me-2"></i>Pilih Tingkatan Kelas</h5>
+                    <h5 class="modal-title fw-bold"><i class="fas fa-book-reader me-2" aria-hidden="true"></i>Pilih Tingkatan Kelas</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4 text-center">
-                    <p class="text-muted mb-4">Silahkan pilih materi untuk mata pelajaran <strong id="selected-subject" class="text-dark"></strong>:</p>
-                    <div id="class-links-container">
-                        </div>
+                    <p class="mb-4" style="color: var(--muted);">Silahkan pilih materi untuk mata pelajaran <strong id="selected-subject" style="color: var(--teal-dark);"></strong>:</p>
+                    <div id="class-links-container"></div>
                 </div>
             </div>
         </div>
@@ -209,9 +280,10 @@
                 col.innerHTML = `
                     <div class="subject-card" onclick="showMateriModal('${sub.name}')">
                         <div class="icon-box">
-                            <i class="fas ${sub.icon}"></i>
+                            <i class="fas ${sub.icon}" aria-hidden="true"></i>
                         </div>
-                        <h6 class="fw-bold text-center mb-0 text-dark">${sub.name}</h6>
+                        <h6 class="fw-bold text-center mb-0" style="color: var(--ink);">${sub.name}</h6>
+                        <span class="subject-label-sub">Kelas 7 &ndash; 9</span>
                     </div>
                 `;
                 container.appendChild(col);
@@ -233,12 +305,12 @@
                 btn.href = `materi-${slug}-kelas-${num}.html`;
                 
                 btn.innerHTML = `
-                    <i class="fas fa-graduation-cap"></i>
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                     <div class="text-start">
                         <div class="fw-bold mb-0">Kelas ${num}</div>
-                        <small class="text-muted" style="font-size: 0.7rem;">Materi Pembelajaran Kelas ${num}</small>
+                        <small style="color: var(--muted); font-size: 0.78rem;">Materi Pembelajaran Kelas ${num}</small>
                     </div>
-                    <i class="fas fa-chevron-right ms-auto" style="font-size: 0.8rem; color: #ccc;"></i>
+                    <i class="fas fa-chevron-right ms-auto" style="font-size: 0.85rem; color: var(--muted);" aria-hidden="true"></i>
                 `;
                 linkContainer.appendChild(btn);
             });
